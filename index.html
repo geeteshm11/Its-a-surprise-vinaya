@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinaya ✨ — A Little New Year Magic</title>
+<style>
+:root{--pink:#ff4fa3;--gold:#ffd166;--violet:#8b5cf6;--ink:#fff8fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#10051f;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 15%,#6d1c7a 0,transparent 34%),radial-gradient(ellipse at 85% 30%,#1c5d84 0,transparent 32%),radial-gradient(ellipse at 50% 100%,#6b174e 0,transparent 45%),#10051f}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.18;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,70px);gap:16px}
+.brand{font-weight:900;letter-spacing:.06em;font-size:1.1rem}.brand span{color:var(--gold)}
+.pill{border:1px solid #ffffff35;border-radius:999px;padding:9px 14px;background:#ffffff0d;font-size:.8rem;color:#ffe5f4}
+.hero{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 72px;position:relative}
+.eyebrow{text-transform:uppercase;letter-spacing:.25em;color:#ffd8f0;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(3rem,10vw,7.8rem);line-height:.95;letter-spacing:-.07em;margin:20px 0 16px;text-shadow:0 0 45px #ff4fa355}
+h1 .name{background:linear-gradient(90deg,#fff,#ffabd7 42%,#ffe29a 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{max-width:620px;color:#f2dff2;font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.7;margin:0 auto 30px}
+.countdown{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0 30px}
+.timebox{min-width:88px;padding:17px 18px;border:1px solid #ffffff2c;background:linear-gradient(145deg,#ffffff17,#ffffff08);border-radius:20px;box-shadow:0 12px 40px #0002;backdrop-filter:blur(12px)}
+.timebox strong{display:block;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.timebox span{font-size:.68rem;letter-spacing:.17em;color:#e8cde8;text-transform:uppercase}
+.cta{border:0;border-radius:999px;padding:15px 23px;font-weight:900;color:#35102d;background:linear-gradient(100deg,#ff8ac4,#ffe08a);cursor:pointer;box-shadow:0 8px 30px #ff4fa344;transition:.2s;font-size:.95rem}
+.cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 40px #ff4fa366}
+.scrollhint{position:absolute;bottom:20px;color:#d8b9d7;font-size:.8rem}
+section{padding:72px clamp(18px,5vw,70px);max-width:1200px;margin:auto}
+.section-head{text-align:center;margin-bottom:34px}.section-head .eyebrow{color:#ffacd6}
+h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;margin:12px 0}
+.section-head p{color:#d8c4df;line-height:1.7;max-width:620px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wish-card{min-height:190px;text-align:left;border:1px solid #ffffff24;border-radius:24px;padding:24px;background:linear-gradient(150deg,#ffffff17,#ffffff08);color:var(--ink);cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,border-color .25s;backdrop-filter:blur(12px)}
+.wish-card:hover{transform:translateY(-6px);border-color:#ffacd6aa}
+.wish-card:after{content:"✦";position:absolute;right:18px;top:14px;color:#ffd16688;font-size:1.6rem}
+.wish-card .emoji{font-size:2rem;display:block;margin-bottom:16px}
+.wish-card strong{display:block;font-size:1.1rem;margin-bottom:8px}
+.wish-card small{color:#d9c6e0;line-height:1.5;font-size:.88rem}
+.wish-card.opened{background:linear-gradient(145deg,#ff4fa329,#ffd1661c);border-color:#ffd1668a}
+.wish-card.opened small{color:#fff0f8}
+.message-panel{display:none;margin:26px auto 0;max-width:760px;padding:28px;border:1px solid #ffd16677;border-radius:24px;background:linear-gradient(120deg,#ff4fa321,#8b5cf621);text-align:center;box-shadow:0 18px 55px #0003}
+.message-panel.visible{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.message-panel .big{font-size:2.2rem}.message-panel h3{font-size:1.6rem;margin:10px 0}.message-panel p{line-height:1.8;color:#f7e8f6;margin:0}
+.note{margin-top:34px;text-align:center;color:#d9c4df;font-size:.9rem}
+footer{text-align:center;padding:40px 20px 55px;color:#d4b8d7;font-size:.9rem}
+footer .heart{color:#ff78b7}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.confetti-piece{position:absolute;top:-20px;width:9px;height:15px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(900deg);opacity:.2}}
+.sparkle{position:absolute;font-size:1.5rem;animation:float 5s ease-in-out infinite;opacity:.8}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(15deg)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.timebox{min-width:72px;padding:13px 12px}.hero{min-height:75vh}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wish-card{min-height:160px}.pill{font-size:.7rem}.countdown{gap:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div id="confetti"></div>
+<nav><div class="brand">✨ VINAYA<span>VERSE</span></div><div class="pill">A little page, a lot of love 💖</div></nav>
+<main>
+<section class="hero" style="max-width:none">
+  <span class="sparkle" style="left:12%;top:20%">✦</span><span class="sparkle" style="right:13%;top:26%;animation-delay:1.2s">✧</span><span class="sparkle" style="left:22%;bottom:19%;animation-delay:2s">✷</span>
+  <div class="eyebrow">The countdown to a brand-new chapter</div>
+  <h1>Hey, <span class="name">Vinaya!</span></h1>
+  <p class="subtitle">The universe is getting ready for a fresh start—and this little corner of the internet is all yours. Let’s welcome 2027 with sparkle, smiles, and beautiful wishes. 🥂</p>
+  <div class="countdown" aria-label="Countdown to January 1, 2027 midnight">
+    <div class="timebox"><strong id="days">00</strong><span>Days</span></div>
+    <div class="timebox"><strong id="hours">00</strong><span>Hours</span></div>
+    <div class="timebox"><strong id="minutes">00</strong><span>Minutes</span></div>
+    <div class="timebox"><strong id="seconds">00</strong><span>Seconds</span></div>
+  </div>
+  <button class="cta" onclick="launchCelebration()">🎁 Open your New Year surprise</button>
+  <div class="scrollhint">✨ Your surprise is waiting behind the button</div>
+</section>
+
+</main>
+<footer>Made with ✨ and a little extra <span class="heart">♥</span> for Vinaya · Hello, 2027!</footer>
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<100;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.width=s.style.height=(Math.random()*3+1)+'px';s.style.animationDelay=(Math.random()*3)+'s';starField.appendChild(s)}
+// Unlock at midnight in India Standard Time (IST).
+const target=new Date('2026-12-31T18:30:00.000Z').getTime();
+function updateCountdown(){let diff=Math.max(0,target-Date.now());const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');if(target-Date.now()<=0){document.querySelector('.eyebrow').textContent='The new year is here!';document.querySelector('.subtitle').textContent='Happy New Year, Vinaya! May 2027 be your most beautiful chapter yet. 🥂'}}
+updateCountdown();setInterval(updateCountdown,1000);
+function confetti(amount=120){const wrap=document.getElementById('confetti');const colors=['#ff4fa3','#ffd166','#8b5cf6','#64dfdf','#ffffff','#ff8a5b'];for(let i=0;i<amount;i++){const p=document.createElement('i');p.className='confetti-piece';p.style.left=Math.random()*100+'%';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDuration=(Math.random()*2.5+2)+'s';p.style.animationDelay=(Math.random()*.8)+'s';p.style.transform=`rotate(${Math.random()*360}deg)`;wrap.appendChild(p);setTimeout(()=>p.remove(),6000)}}
+function launchCelebration(){if(Date.now()<target){const b=document.querySelector('.hero .cta');b.textContent='🔒 Wishes unlock at midnight';confetti(24);return}confetti(180);setTimeout(()=>{window.location.href='wishes.html'},450)}
+function updateSurpriseButton(){const b=document.querySelector('.hero .cta');if(!b)return;if(Date.now()<target){b.textContent='🔒 Wishes unlock at midnight';b.setAttribute('aria-label','Wishes unlock at midnight on 1 January 2027 IST')}else{b.textContent='🎁 Open your New Year surprise';b.setAttribute('aria-label','Open your New Year surprise')}}
+updateSurpriseButton();setInterval(updateSurpriseButton,1000);
+const cards=[...document.querySelectorAll('.wish-card')];let opened=new Set();const emojis=['🌈','🚀','💗','🦋','🌍','🪄'];cards.forEach((card,i)=>card.addEventListener('click',()=>{card.classList.add('opened');opened.add(i);document.getElementById('openedCount').textContent=opened.size;document.getElementById('messageEmoji').textContent=emojis[i];document.getElementById('messageTitle').textContent=card.dataset.title;document.getElementById('messageText').textContent=card.dataset.message;const panel=document.getElementById('messagePanel');panel.classList.remove('visible');void panel.offsetWidth;panel.classList.add('visible');confetti(35);if(opened.size===6){setTimeout(()=>{confetti(160);document.getElementById('messageTitle').textContent='You unlocked every wish! 🎉';document.getElementById('messageText').textContent='Six wishes, one wonderful Vinaya. May 2027 surprise you in the best possible ways. Happy New Year! 💖'},300)}}));
+function makeWish(){const messages=['✨ Your wish has been sent into the universe. May it find its way to you!','🌠 The universe is listening. Keep believing in beautiful possibilities.','💫 Wish made! Here’s to taking one tiny step toward it every day.','🥂 May the best parts of 2027 be the ones you never saw coming!'];document.getElementById('wishResult').textContent=messages[Math.floor(Math.random()*messages.length)];confetti(100)}
+</script>
+</body>
+</html>
